@@ -1,0 +1,15 @@
+=== oc get deployment accounts ===
+NAME       READY   UP-TO-DATE   AVAILABLE   AGE
+accounts   1/1     1            1           8m
+
+=== oc get pods -l app=accounts ===
+NAME                        READY   STATUS    RESTARTS   AGE
+accounts-7f4d8b9c6d-2xk9p   1/1     Running   0          8m
+
+=== oc get replicaset -l app=accounts ===
+NAME                  DESIRED   CURRENT   READY   AGE
+accounts-7f4d8b9c6d    1         1         1       8m
+
+=== oc get service accounts ===
+NAME       TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)    AGE
+accounts   ClusterIP   172.30.84.112   <none>        8080/TCP   8m

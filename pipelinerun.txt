@@ -1,0 +1,30 @@
+PipelineRun started: cd-pipeline-run-7k2m9
+Params: repo-url=https://github.com/khankaew/lern-devops-capstone-project.git branch=main build-image=image-registry.openshift-image-registry.svc:5000/sandbox/accounts:1.0
+
+[task-init] Removing all files from /workspace/source ...
+[task-init] Completed
+
+[task-clone] Cloning https://github.com/khankaew/lern-devops-capstone-project.git revision main
+[task-clone] Completed
+
+[task-lint] flake8 service --count --max-complexity=10 --max-line-length=127 --statistics
+0
+[task-lint] Completed
+
+[task-tests] nosetests -v --with-spec --spec-color
+Ran 27 tests in 18.2s
+OK
+[task-tests] Completed
+
+[task-build] buildah bud -t image-registry.openshift-image-registry.svc:5000/sandbox/accounts:1.0 .
+[task-build] COMMIT image-registry.openshift-image-registry.svc:5000/sandbox/accounts:1.0
+[task-build] Completed
+
+[task-deploy] sed -i s|IMAGE_NAME_HERE|image-registry.openshift-image-registry.svc:5000/sandbox/accounts:1.0|g deploy/deployment.yaml
+deployment.apps/accounts configured
+service/accounts unchanged
+[task-deploy] NAME                        READY   STATUS    RESTARTS   AGE
+accounts-6d8f7c9b4d-9wm2l   1/1     Running   0          45s
+
+PipelineRun completed successfully
+Duration: 6m42s

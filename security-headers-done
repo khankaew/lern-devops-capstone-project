@@ -22,6 +22,7 @@ Account Service Tests
 [1;32m- It should not Create an Account when sending the wrong data[1;0m
 [1;32m- It should return a CORS header[1;0m
 [1;32m- It should Create a new Account[1;0m
+[1;32m- It should default date_joined when omitted[1;0m
 [1;32m- It should Delete an Account[1;0m
 [1;32m- It should Get a list of Accounts[1;0m
 [1;32m- It should not Read an Account that is not found[1;0m
@@ -43,12 +44,12 @@ service/common/error_handlers.py      32      3    91%   76-78
 service/common/log_handlers.py        10      1    90%   21
 service/common/status.py              46      0   100%
 service/config.py                     11      5    55%   12-16
-service/models.py                     69      3    96%   32, 98, 127
+service/models.py                     69      2    97%   32, 98
 service/routes.py                     57      0   100%
 ----------------------------------------------------------------
-TOTAL                                254     15    94%
+TOTAL                                254     14    94%
 ----------------------------------------------------------------------
-Ran 26 tests in 0.299s
+Ran 27 tests in 0.441s
 
 OK
 

@@ -1,0 +1,6 @@
+REPOSITORY                              TAG        IMAGE ID       CREATED          SIZE
+accounts                                1.0        4e79f45c2a91   3 minutes ago    178MB
+localhost:32000/accounts                1.0        4e79f45c2a91   3 minutes ago    178MB
+postgres                                alpine     f40315b5af8b   2 weeks ago      261MB
+python                                  3.9-slim   085da638caec   6 weeks ago      126MB
+registry.redhat.io/ubi8/ubi-minimal     latest     1deae97608cb   2 months ago     103MB

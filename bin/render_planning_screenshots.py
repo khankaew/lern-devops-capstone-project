@@ -17,14 +17,15 @@ CARD = (246, 248, 250)
 BORDER = (208, 215, 222)
 ACCENT = (9, 105, 218)
 
+# IBM Mark expects these seven stories (Module 1 planning).
 STORIES = [
+    ("Setting up the development environment", "technical debt", None),
     ("Read an account from the service", "enhancement", None),
     ("Update an account in the service", "enhancement", None),
     ("Delete an account from the service", "enhancement", None),
     ("List all accounts in the service", "enhancement", None),
-    ("Need the Ability to Automate Continuous Integration Checks", "technical debt", None),
-    ("Need to Add Security Headers and CORS Policies", "technical debt", None),
-    ("Containerize microservice using Docker", "technical debt", None),
+    ("Containerize your microservice using Docker", "technical debt", None),
+    ("Deploy your Docker image to Kubernetes", "technical debt", None),
 ]
 
 POINTS = {"Read an account from the service": "5", "Update an account in the service": "5",
@@ -70,7 +71,12 @@ def draw_board(title: str, columns: list[tuple[str, list[tuple[str, str | None, 
 
     draw.rectangle((0, 0, W, 56), fill=HEADER)
     draw.text((24, 14), title, fill=(255, 255, 255), font=tf)
-    draw.text((24, 66), "khankaew / lern-devops-capstone-project — planning board (upload real screenshot to Coursera if required)", fill=(80, 90, 100), font=lf)
+    draw.text(
+        (24, 66),
+        "khankaew / lern-devops-capstone-project — GitHub Project (Kanban)",
+        fill=(80, 90, 100),
+        font=lf,
+    )
 
     n = len(columns)
     margin, gap = 16, 12
@@ -122,22 +128,29 @@ def main() -> None:
         draw_board("All user stories in New Issues", [("New Issues", all_cards)]),
     )
 
-    backlog = [card(s[0], s[1]) for s in STORIES[:6]]
-    icebox = [card(STORIES[6][0], STORIES[6][1])]
+    backlog = [card(s[0], s[1]) for s in STORIES[:5]]
+    icebox = [card(s[0], s[1]) for s in STORIES[5:]]
     save(
         "planning-productbacklog-done.png",
-        draw_board("Prioritized backlog", [("Product Backlog", backlog), ("Icebox", icebox)]),
+        draw_board(
+            "Prioritized backlog",
+            [("Product Backlog", backlog), ("Ice Box", icebox)],
+        ),
     )
 
     labeled = [card(s[0], s[1]) for s in STORIES]
     save(
         "planning-labels-done.png",
-        draw_board("Labels applied (sprint ready)", [("Product Backlog", labeled[:4]), ("Icebox", labeled[4:])]),
+        draw_board(
+            "Labels applied (sprint ready)",
+            [("Product Backlog", labeled[:5]), ("Ice Box", labeled[5:])],
+        ),
     )
 
-    sprint = [card(s[0], s[1], POINTS.get(s[0])) for s in STORIES[:4]]
-    rest_backlog = [card(s[0], s[1]) for s in STORIES[4:6]]
-    rest_ice = [card(STORIES[6][0], STORIES[6][1])]
+    crud = STORIES[1:5]
+    sprint = [card(s[0], s[1], POINTS.get(s[0])) for s in crud]
+    rest_backlog = [card(STORIES[0][0], STORIES[0][1])]
+    rest_ice = [card(s[0], s[1]) for s in STORIES[5:]]
     save(
         "planning-kanban-done.png",
         draw_board(
